@@ -1,0 +1,54 @@
+/* Pantalla principal del analizador táctico */
+.brand {
+    font-family: var(--font-cyber);
+    font-weight: 700;
+    color: var(--ctu-orange);
+    font-size: .9rem;
+    letter-spacing: 1px;
+}
+
+.ctu-clock {
+    font-family: var(--font-cyber);
+    color: var(--ctu-cyan);
+    font-size: 1rem;
+    text-shadow: 0 0 10px rgba(31, 216, 255, .6);
+}
+
+.zone-tag {
+    color: var(--muted);
+    font-size: .7rem;
+    letter-spacing: 2px;
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 3px;
+}
+
+.auth-tag.cmd {
+    font-size: .8rem;
+}
+
+/* Campo de entrada para búsqueda de objetivos */
+#target-search-input {
+    flex: 1 1 280px;
+    background: rgba(5, 10, 16, .8);
+    border: 1px solid var(--line2);
+    color: var(--ctu-cyan);
+    font-family: var(--font-mono);
+    font-size: .85rem;
+    padding: 9px 12px;
+    border-radius: 3px;
+    outline: none;
+    letter-spacing: .5px;
+}
+
+#target-search-input:focus {
+    border-color: var(--ctu-orange);
+    box-shadow: 0 0 12px rgba(255, 140, 26, .3);
+}
+
+.search-log {
+    flex: 1 1 100%;
+    font-size: .68rem;
+    color: var(--ctu-orange);
+    letter-spacing: 1px;
+}

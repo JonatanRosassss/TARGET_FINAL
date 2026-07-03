@@ -1,0 +1,132 @@
+/* Estructura principal y distribución de la interfaz */
+.mainframe-content {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 10px;
+    gap: 10px;
+}
+
+.mainframe-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 4px;
+    flex: 0 0 auto;
+}
+
+.command-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 8px 14px;
+    border-radius: 4px;
+    flex: 0 0 auto;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-rows: 0.9fr 1.1fr;
+    gap: 16px;
+}
+
+.grid-4 {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 12px;
+    min-height: 0;
+}
+
+#panel-map {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#panel-shot {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#panel-meta {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#panel-tech {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.nav-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex: 0 0 auto;
+    padding: 10px 0;
+}
+
+.nav-controls.hidden {
+    display: none !important;
+}
+
+.nav-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-hint {
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+body.coverflow-active .grid-4 {
+    display: flex;
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+body.coverflow-active .panel {
+    position: absolute !important;
+    inset: 0;
+    margin: 0;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s !important;
+    will-change: transform;
+}
+
+/* Adaptación para pantallas móviles y tablets */
+@media (max-width: 780px) {
+    .grid-4 {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, minmax(220px, 1fr));
+    }
+    
+    #panel-map, 
+    #panel-shot, 
+    #panel-meta, 
+    #panel-tech {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    
+    body {
+        overflow: auto;
+    }
+    
+    .mainframe-content {
+        height: auto;
+        min-height: 100vh;
+    }
+}

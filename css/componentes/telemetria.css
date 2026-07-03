@@ -1,0 +1,196 @@
+/* Componentes de telemetría, tarjetas técnicas y barras estadísticas */
+.telemetry-card {
+    background: rgba(2, 4, 8, 0.6);
+    border: 1px solid rgba(31, 216, 255, 0.15);
+    border-radius: 2px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.telemetry-card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    width: 10px;
+    height: 10px;
+    border-top: 1px solid var(--ctu-cyan);
+    border-left: 1px solid var(--ctu-cyan);
+}
+
+.telemetry-title {
+    font-family: var(--font-cyber);
+    font-size: 0.7rem;
+    color: var(--ctu-cyan);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    border-bottom: 1px dashed rgba(32, 90, 120, .4);
+    padding-bottom: 5px;
+}
+
+.tech-nodes-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.tech-pill {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 4px 8px;
+    border: 1px solid;
+    border-radius: 2px;
+    background: rgba(0, 0, 0, 0.5);
+    letter-spacing: 0.5px;
+    font-weight: bold;
+}
+
+.tech-pill.orange {
+    color: var(--ctu-orange);
+    border-color: rgba(255, 140, 26, 0.4);
+    box-shadow: 0 0 5px rgba(255, 140, 26, 0.1);
+}
+
+.tech-pill.cyan {
+    color: var(--ctu-cyan);
+    border-color: rgba(31, 216, 255, 0.4);
+    box-shadow: 0 0 5px rgba(31, 216, 255, 0.1);
+}
+
+.tech-pill.danger {
+    color: var(--ctu-red);
+    border-color: rgba(255, 66, 66, 0.4);
+    box-shadow: 0 0 5px rgba(255, 66, 66, 0.1);
+}
+
+.stats-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: center;
+    flex: 1;
+    margin-bottom: 10px;
+}
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stat-label {
+    width: 105px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+}
+
+.stat-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: #111;
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    transform-origin: left;
+    animation: barGrow 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.bar-cyan {
+    background: var(--ctu-cyan);
+    box-shadow: 0 0 8px rgba(31, 216, 255, 0.6);
+}
+
+.bar-orange {
+    background: var(--ctu-orange);
+    box-shadow: 0 0 8px rgba(255, 140, 26, 0.6);
+}
+
+.bar-danger {
+    background: var(--ctu-red);
+    box-shadow: 0 0 8px rgba(255, 66, 66, 0.6);
+}
+
+.pulse-bar {
+    animation: barGrow 1s ease-out forwards, pulseOpacity 2s infinite alternate;
+}
+
+.stat-number {
+    width: 25px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #fff;
+}
+
+/* Terminal de salida de datos y flujos simulados */
+.link-stream-container {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.link-item {
+    font-size: 0.7rem;
+    color: #aecbe0;
+    font-family: var(--font-mono);
+    white-space: nowrap;
+    margin-bottom: 4px;
+    border-left: 2px solid var(--muted);
+    padding-left: 6px;
+}
+
+@keyframes barGrow {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes pulseOpacity {
+    0% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.type-caret {
+    display: inline-block;
+    width: 8px;
+    margin-left: 1px;
+    color: var(--ctu-cyan);
+    text-shadow: 0 0 6px var(--ctu-cyan);
+    animation: caret-blink .6s steps(1) infinite;
+    font-weight: bold;
+}
+
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.type-line-in {
+    animation: type-line-in .25s ease-out;
+}
+
+@keyframes type-line-in {
+    0% {
+        opacity: 0;
+        transform: translateX(-6px);
+    }
+    100% {
+        opacity: 1;
+    }
+}

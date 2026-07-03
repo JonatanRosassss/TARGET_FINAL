@@ -1,0 +1,54 @@
+:root {
+    --bg: #05080d;
+    --bg2: #080d15;
+    --panel: rgba(9, 14, 22, .82);
+    --panel-solid: #0a1019;
+    --line: #163a52;
+    --line2: #205a78;
+    --ctu-orange: #ff8c1a;
+    --amber: #ffc266;
+    --ctu-cyan: #1fd8ff;
+    --ctu-red: #ff4242;
+    --ctu-green: #3dffa0;
+    --muted: #6f8aa3;
+    --font-cyber: 'Orbitron', sans-serif;
+    --font-mono: 'Share Tech Mono', ui-monospace, 'Courier New', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    background: radial-gradient(circle at 20% 10%, rgba(31, 216, 255, .05), transparent 45%), 
+                radial-gradient(circle at 85% 90%, rgba(255, 140, 26, .06), transparent 45%), 
+                var(--bg);
+    color: #cfe3f2;
+    font-family: var(--font-mono);
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* Lienzo de fondo para efectos de animación de la interfaz */
+#matrix-canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    opacity: .35;
+}
+
+/* Capa de superposición para simular monitores CRT antiguos */
+.scanlines {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    background: repeating-linear-gradient(rgba(0, 0, 0, 0) 0px, rgba(0, 0, 0, 0) 1px, rgba(0, 0, 0, 0.15) 2px, rgba(0, 0, 0, 0.15) 3px);
+}

@@ -1,0 +1,50 @@
+/* Componentes del mapa táctico, efecto radar y marcador de posición */
+#map-tactico {
+    position: absolute;
+    inset: 0;
+    background: #03060a;
+}
+
+.leaflet-container {
+    background: #03060a !important;
+}
+
+/* Efecto de barrido de radar sobre el mapa */
+.radar-sweep {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 500;
+    background: conic-gradient(from 0deg, rgba(31, 216, 255, .18), transparent 25%, transparent 100%);
+    mix-blend-mode: screen;
+    animation: sweep 4s linear infinite;
+    opacity: .5;
+}
+
+@keyframes sweep {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Marcador personalizado con efecto de pulsación geográfica */
+.ctu-marker .ping {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ctu-orange);
+    box-shadow: 0 0 0 rgba(255, 140, 26, .7);
+    animation: ping 1.6s infinite;
+}
+
+@keyframes ping {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 140, 26, .7);
+    }
+    70% {
+        box-shadow: 0 0 0 22px rgba(255, 140, 26, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 140, 26, 0);
+    }
+}

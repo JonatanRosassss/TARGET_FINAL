@@ -1,0 +1,218 @@
+/* Capa de superposición para el módulo del globo satelital */
+#globe-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    pointer-events: none;
+    background: radial-gradient(circle at center, rgba(3, 5, 8, .88), rgba(3, 5, 8, .55) 42%, rgba(3, 5, 8, .30) 75%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .4s ease;
+
+    background: radial-gradient(circle at center, rgba(31, 216, 255, 0.22), rgba(3, 5, 8, 0.65) 60%, rgba(3, 5, 8, 0.85) 100%);
+
+    /* Empaniamento de la pantalla*/
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(6px);
+
+}
+
+#globe-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#globe-overlay.fade-out {
+    opacity: 0;
+}
+
+.globe-vignette {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center, transparent 38%, rgba(0, 0, 0, .55) 100%);
+}
+
+.globe-stage {
+    position: relative;
+    width: min(60vmin, 460px);
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ctu-globe-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 0 18px rgba(31, 216, 255, .35));
+    animation: globe-appear .8s ease both;
+}
+
+@keyframes globe-appear {
+    0% {
+        opacity: 0;
+        transform: scale(.7);
+        filter: blur(6px);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Anillos orbitales decorativos */
+.globe-ring-outer,
+.globe-ring-mid {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.globe-ring-outer {
+    width: 96%;
+    height: 96%;
+    border: 1px dashed rgba(31, 216, 255, .25);
+    animation: ring-spin 18s linear infinite;
+}
+
+.globe-ring-mid {
+    width: 108%;
+    height: 108%;
+    border: 1px solid rgba(255, 140, 26, .18);
+    border-top-color: rgba(255, 140, 26, .6);
+    animation: ring-spin 11s linear infinite reverse;
+}
+
+@keyframes ring-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Retículas de apuntamiento y guías visuales */
+.globe-reticle {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    border-radius: 50%;
+    border: 1px solid rgba(31, 216, 255, .15);
+    pointer-events: none;
+}
+
+.globe-crosshair-h,
+.globe-crosshair-v {
+    position: absolute;
+    background: rgba(31, 216, 255, .18);
+    pointer-events: none;
+}
+
+.globe-crosshair-h {
+    width: 100%;
+    height: 1px;
+}
+
+.globe-crosshair-v {
+    height: 100%;
+    width: 1px;
+}
+
+/* Esquinas de enfoque con los colores de la interfaz */
+.globe-corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px rgba(255, 140, 26, .8));
+}
+
+.globe-corner.tl {
+    top: -6px;
+    left: -6px;
+    border-top: 2px solid var(--ctu-orange);
+    border-left: 2px solid var(--ctu-orange);
+}
+
+.globe-corner.tr {
+    top: -6px;
+    right: -6px;
+    border-top: 2px solid var(--ctu-cyan);
+    border-right: 2px solid var(--ctu-cyan);
+}
+
+.globe-corner.bl {
+    bottom: -6px;
+    left: -6px;
+    border-bottom: 2px solid var(--ctu-cyan);
+    border-left: 2px solid var(--ctu-cyan);
+}
+
+.globe-corner.br {
+    bottom: -6px;
+    right: -6px;
+    border-bottom: 2px solid var(--ctu-orange);
+    border-right: 2px solid var(--ctu-orange);
+}
+
+/* Componentes de texto del Heads-Up Display (HUD) */
+.globe-hud {
+    letter-spacing: 2px;
+    text-align: center;
+    z-index: 2;
+}
+
+.globe-hud-top {
+    font-family: var(--font-cyber);
+    color: var(--ctu-cyan);
+    font-size: .95rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(31, 216, 255, .6);
+}
+
+.globe-hud-coords {
+    font-family: var(--font-mono);
+    color: var(--ctu-orange);
+    font-size: .8rem;
+    text-shadow: 0 0 8px rgba(255, 140, 26, .6);
+}
+
+/* Barra de progreso de carga de datos satelitales */
+.globe-progress-wrap {
+    width: 340px;
+    max-width: 72vw;
+    height: 5px;
+    border-radius: 3px;
+    background: rgba(0, 30, 45, .7);
+    border: 1px solid rgba(31, 216, 255, .25);
+    overflow: hidden;
+}
+
+.globe-progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--ctu-cyan), var(--ctu-orange));
+    box-shadow: 0 0 10px rgba(255, 140, 26, .6);
+    transition: width .12s linear;
+}
+
+.globe-caption {
+    font-family: var(--font-cyber);
+    color: var(--ctu-orange);
+    letter-spacing: 3px;
+    font-size: .82rem;
+    text-align: center;
+    text-shadow: 0 0 12px rgba(255, 140, 26, .6);
+}
+
+/* Adaptación responsive para el HUD */
+@media (max-width: 780px) {
+    .globe-caption {
+        font-size: .72rem;
+    }
+}

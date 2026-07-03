@@ -1,0 +1,417 @@
+/* ======================================================================
+   PROTECTOR DE PANTALLA CAMUFLADO  ·  Estética SAP GUI (SAP ERP / FS10N)
+   Sistema falso de saldos contables. Al hacer clic (o ENTER) se oculta
+   y redirige al login real. Todo el look imita el SAP GUI clásico:
+   barra de título, menú, toolbars, grilla ALV y barra de estado.
+   ====================================================================== */
+
+:root {
+    /* --- Paleta SAP GUI clásico --- */
+    --sap-titlebar-1:   #4a6c8f;   /* barra de título (gradiente) */
+    --sap-titlebar-2:   #2f4a67;
+    --sap-blue:         #0a6ed1;   /* azul de acción SAP */
+    --sap-menu-bg:      #eef2f6;
+    --sap-toolbar-bg:   #dfe7ef;
+    --sap-toolbar-bg2:  #eaf0f6;
+    --sap-app-bg:       #f4f7fa;   /* fondo del área de trabajo */
+    --sap-panel:        #ffffff;
+    --sap-line:         #b7c4d1;   /* bordes finos */
+    --sap-line-soft:    #d3dde6;
+    --sap-grid-head:    #dbe7f3;   /* cabecera de grilla ALV */
+    --sap-grid-head-b:  #a7bdd4;
+    --sap-row-alt:      #f2f7fb;   /* fila alterna */
+    --sap-row-sel:      #fff3b8;   /* fila seleccionada (amarillo SAP) */
+    --sap-text:         #1a2733;
+    --sap-text-soft:    #566b7e;
+    --sap-neg:          #bb0000;   /* rojo Haber/negativo */
+    --sap-pos:          #14803a;   /* verde crédito */
+    --sap-status-bg:    #e6edf3;
+    --sap-status-b:     #aebccb;
+    --sap-focus:        #0a6ed1;
+    --font-sap: "72", Arial, "Segoe UI", Tahoma, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #b8c0d1;                 /* fondo de la app real (debajo) */
+    font-family: var(--font-sap);
+    font-size: 13px;
+    color: var(--sap-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ======================================================================
+   CAPA DE CAMUFLAJE (pantalla completa)
+   ====================================================================== */
+#pantalla-camuflaje {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: var(--sap-app-bg);
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+    opacity: 1;
+    transition: opacity 0.25s ease-in-out;
+    user-select: none;
+}
+#pantalla-camuflaje.oculto {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ----- Barra de título de ventana (Windows + SAP) ----- */
+.sap-titlebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 30px;
+    padding: 0 6px 0 8px;
+    background: linear-gradient(180deg, var(--sap-titlebar-1), var(--sap-titlebar-2));
+    color: #ffffff;
+    border-bottom: 1px solid #22384f;
+    flex: 0 0 auto;
+}
+.sap-logo {
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 1px;
+    background: #ffffff;
+    color: #17457a;
+    padding: 1px 5px;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1px #0d3560;
+}
+.sap-titlebar .titulo {
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-shadow: 0 1px 0 rgba(0,0,0,.35);
+}
+.sap-window-btns {
+    margin-left: auto;
+    display: flex;
+    gap: 3px;
+}
+.sap-window-btns span {
+    width: 22px; height: 18px;
+    display: grid; place-items: center;
+    font-size: 11px; line-height: 1;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 2px;
+    color: #eaf1f7;
+}
+.sap-window-btns .cerrar { background: #c0392b; border-color: #922; }
+
+/* ----- Barra de menús ----- */
+.sap-menubar {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 24px;
+    padding: 0 4px;
+    background: var(--sap-menu-bg);
+    border-bottom: 1px solid var(--sap-line);
+    flex: 0 0 auto;
+}
+.sap-menubar span {
+    padding: 2px 9px;
+    font-size: 12px;
+    color: #253647;
+    border-radius: 2px;
+}
+.sap-menubar span:hover { background: #cfe0f2; }
+
+/* ----- Toolbar estándar ----- */
+.sap-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 34px;
+    padding: 0 6px;
+    background: linear-gradient(180deg, var(--sap-toolbar-bg2), var(--sap-toolbar-bg));
+    border-bottom: 1px solid var(--sap-line);
+    flex: 0 0 auto;
+}
+.sap-cmd {
+    display: flex;
+    align-items: stretch;
+    height: 22px;
+    margin-right: 6px;
+    border: 1px solid #8fa4b8;
+    background: #fff;
+    border-radius: 2px;
+    overflow: hidden;
+}
+.sap-cmd .enter {
+    display: grid; place-items: center;
+    width: 20px;
+    background: #eef4fa;
+    border-right: 1px solid #c3d1de;
+    cursor: pointer;
+}
+.sap-cmd input {
+    border: none;
+    outline: none;
+    width: 118px;
+    padding: 0 6px;
+    font-family: var(--font-sap);
+    font-size: 12px;
+    color: #17457a;
+    letter-spacing: .5px;
+    background: transparent;
+    pointer-events: none;   /* es decorativo */
+}
+.sap-cmd .drop {
+    display: grid; place-items: center;
+    width: 16px;
+    border-left: 1px solid #c3d1de;
+    background: #eef4fa;
+    color: #4a6c8f;
+    font-size: 9px;
+}
+.tb-btn {
+    width: 26px; height: 24px;
+    display: grid; place-items: center;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: #3a5266;
+    cursor: default;
+}
+.tb-btn:hover { background: #cfe0f2; border-color: #a9c3dd; }
+.tb-sep { width: 1px; height: 20px; background: #b7c4d1; margin: 0 3px; }
+
+/* ----- Toolbar de aplicación (segunda fila) ----- */
+.sap-apptoolbar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 6px;
+    background: var(--sap-toolbar-bg2);
+    border-bottom: 1px solid var(--sap-line);
+    flex: 0 0 auto;
+}
+.app-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 22px;
+    padding: 0 9px;
+    font-size: 12px;
+    color: #253647;
+    background: linear-gradient(180deg,#ffffff,#eef3f8);
+    border: 1px solid #b3c3d3;
+    border-radius: 3px;
+    cursor: default;
+}
+.app-btn:hover { background: #e2eef9; border-color: #8fb0d0; }
+.app-btn svg { flex: 0 0 auto; }
+.app-sep { width: 1px; height: 18px; background: #b7c4d1; margin: 0 2px; }
+
+/* ======================================================================
+   ÁREA DE TRABAJO
+   ====================================================================== */
+.sap-work {
+    flex: 1 1 auto;
+    overflow: hidden;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Título de la transacción */
+.sap-app-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #17457a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.sap-app-title::before {
+    content: "";
+    width: 10px; height: 16px;
+    background: var(--sap-blue);
+    border-radius: 1px;
+    box-shadow: inset 0 0 0 2px #fff, inset 0 0 0 3px var(--sap-blue);
+}
+
+/* Panel de selección (cabecera de datos) */
+.sap-selpanel {
+    border: 1px solid var(--sap-line);
+    background: linear-gradient(180deg,#ffffff,#f5f9fc);
+    border-radius: 3px;
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 6px 22px;
+    flex: 0 0 auto;
+}
+.sel-field { display: flex; flex-direction: column; gap: 2px; }
+.sel-field .k {
+    font-size: 11px;
+    color: var(--sap-text-soft);
+    text-transform: none;
+}
+.sel-field .v {
+    font-size: 13px;
+    font-weight: 600;
+    color: #16324a;
+    border-bottom: 1px dotted #c3d1de;
+    padding-bottom: 1px;
+}
+
+/* Grilla ALV */
+.sap-grid-wrap {
+    flex: 1 1 auto;
+    border: 1px solid var(--sap-grid-head-b);
+    border-radius: 3px;
+    background: var(--sap-panel);
+    overflow: auto;
+}
+table.sap-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+}
+table.sap-grid thead th {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(180deg,#e8f0f8,var(--sap-grid-head));
+    color: #23364a;
+    font-weight: 700;
+    text-align: right;
+    padding: 6px 12px;
+    border-right: 1px solid var(--sap-grid-head-b);
+    border-bottom: 1px solid var(--sap-grid-head-b);
+    white-space: nowrap;
+}
+table.sap-grid thead th.izq { text-align: left; }
+table.sap-grid tbody td {
+    padding: 4px 12px;
+    text-align: right;
+    border-right: 1px solid var(--sap-line-soft);
+    border-bottom: 1px solid #edf2f6;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+table.sap-grid tbody td.izq { text-align: left; }
+table.sap-grid tbody tr:nth-child(even) { background: var(--sap-row-alt); }
+table.sap-grid tbody tr.sel { background: var(--sap-row-sel); }
+table.sap-grid tbody tr.total {
+    font-weight: 700;
+    background: #eaf1f8;
+    color: #14324c;
+}
+table.sap-grid tbody tr.total td { border-top: 1.5px solid var(--sap-grid-head-b); }
+.neg { color: var(--sap-neg); }
+.pos { color: var(--sap-pos); }
+
+/* Fila resumen inferior (tarjetas heredadas -> banda de totales SAP) */
+.sap-totales {
+    display: flex;
+    gap: 0;
+    border: 1px solid var(--sap-line);
+    border-radius: 3px;
+    overflow: hidden;
+    flex: 0 0 auto;
+}
+.total-cell {
+    flex: 1;
+    padding: 8px 14px;
+    background: linear-gradient(180deg,#ffffff,#eef4f9);
+    border-right: 1px solid var(--sap-line-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.total-cell:last-child { border-right: none; }
+.total-cell .k {
+    font-size: 11px;
+    color: var(--sap-text-soft);
+    text-transform: uppercase;
+    letter-spacing: .3px;
+}
+.total-cell .v {
+    font-size: 17px;
+    font-weight: 700;
+    color: #14324c;
+    font-variant-numeric: tabular-nums;
+}
+.total-cell .v.pos { color: var(--sap-pos); }
+
+/* ======================================================================
+   BARRA DE ESTADO (SAP status bar)
+   ====================================================================== */
+.sap-statusbar {
+    height: 24px;
+    display: flex;
+    align-items: center;
+    background: var(--sap-status-bg);
+    border-top: 1px solid var(--sap-status-b);
+    font-size: 11.5px;
+    color: #2b3c4c;
+    flex: 0 0 auto;
+}
+.sap-statusbar .msg {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px;
+    flex: 1 1 auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+.sap-statusbar .msg .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #2ecc71;
+    box-shadow: 0 0 0 1px #1a8f4c;
+    flex: 0 0 auto;
+    animation: pulso 1.6s ease-in-out infinite;
+}
+@keyframes pulso { 0%,100%{opacity:.55} 50%{opacity:1} }
+.sap-statusbar .cell {
+    padding: 0 10px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-left: 1px solid var(--sap-status-b);
+    color: #33465a;
+}
+.sap-statusbar .cell.sys { font-weight: 700; }
+.sap-statusbar .cell .caret { color: #6b7f92; font-size: 9px; }
+
+/* Hint discreto (parpadea suave para invitar al clic) */
+.sap-hint {
+    color: #17457a;
+    font-weight: 600;
+    animation: hint 2.4s ease-in-out infinite;
+}
+@keyframes hint { 0%,100%{opacity:.45} 50%{opacity:1} }
+
+/* Accesibilidad: respeta reduce-motion */
+@media (prefers-reduced-motion: reduce) {
+    .sap-statusbar .msg .dot,
+    .sap-hint { animation: none; }
+    #pantalla-camuflaje { transition: none; }
+}
+
+/* Responsive básico para pantallas chicas */
+@media (max-width: 720px) {
+    .sap-selpanel { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .sap-titlebar .titulo { font-size: 11px; }
+    .sap-menubar span:nth-child(n+5) { display: none; }
+    table.sap-grid { font-size: 11.5px; }
+    .sap-statusbar .cell.host { display: none; }
+}

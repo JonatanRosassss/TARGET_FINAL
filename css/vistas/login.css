@@ -1,0 +1,104 @@
+/* Estructura y contenedores de la pantalla de acceso */
+.login-wrapper {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: min(420px, 92vw);
+    height: max-content;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+}
+
+/* Control de estados del login en la terminal principal */
+.terminal-login-mode .mainframe-content {
+    display: none;
+}
+
+.terminal-login-mode .login-wrapper {
+    display: flex;
+}
+
+#system-terminal:not(.terminal-login-mode) .login-wrapper {
+    display: none;
+}
+
+/* Identidad visual y logotipo del sistema */
+.logo-24-emblem {
+    font-family: var(--font-cyber);
+    font-weight: 900;
+    font-size: 4.5rem;
+    color: var(--ctu-orange);
+    line-height: 1;
+    text-shadow: 0 0 18px rgba(255, 140, 26, .8), 0 0 40px rgba(255, 140, 26, .4);
+    border: 2px solid var(--ctu-orange);
+    padding: 6px 20px;
+    border-radius: 6px;
+    background: rgba(255, 140, 26, .06);
+}
+
+.logo-title-main {
+    font-family: var(--font-cyber);
+    font-weight: 700;
+    font-size: 1.7rem;
+    letter-spacing: 4px;
+    color: #eaf4ff;
+    margin-top: 8px;
+    text-shadow: 0 0 14px rgba(31, 216, 255, .5);
+}
+
+.logo-subtitle-service {
+    color: var(--ctu-cyan);
+    letter-spacing: 6px;
+    font-size: .8rem;
+}
+
+.logo-location-ba {
+    color: var(--muted);
+    letter-spacing: 3px;
+    font-size: .7rem;
+    margin-bottom: 14px;
+}
+
+/* Campos de entrada de credenciales y mensajes de estado */
+.input-group {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(5, 10, 16, .7);
+    border: 1px solid var(--line);
+    padding: 8px 10px;
+    border-radius: 3px;
+}
+
+.auth-tag {
+    color: var(--ctu-orange);
+    font-size: .72rem;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.input-group input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--ctu-cyan);
+    font-family: var(--font-mono);
+    font-size: .85rem;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.status-text {
+    font-size: .68rem;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: 1px;
+}

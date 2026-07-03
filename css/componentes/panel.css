@@ -1,0 +1,190 @@
+/* Componentes de los paneles contenedores y bloques de datos */
+.panel {
+    display: flex;
+    flex-direction: column;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Detalles estéticos en las esquinas de los paneles */
+.panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-top: 2px solid var(--ctu-cyan);
+    border-left: 2px solid var(--ctu-cyan);
+    opacity: .6;
+}
+
+.panel::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 14px;
+    height: 14px;
+    border-bottom: 2px solid var(--ctu-orange);
+    border-right: 2px solid var(--ctu-orange);
+    opacity: .6;
+}
+
+.panel-bar {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: .78rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(5, 10, 16, .5);
+}
+
+.panel-bar.cyan {
+    color: var(--ctu-cyan);
+}
+
+.panel-bar.orange {
+    color: var(--ctu-orange);
+}
+
+.panel-body {
+    flex: 1;
+    min-height: 0;
+    padding: 6px;
+    position: relative;
+}
+
+.panel-body.no-pad {
+    padding: 0;
+}
+
+.panel-body.scroll {
+    overflow: auto;
+}
+
+/* Efectos visuales para el estado de recepción de datos */
+.panel.receiving {
+    box-shadow: 0 0 0 1px rgba(31, 216, 255, .5), 0 0 22px rgba(31, 216, 255, .25);
+}
+
+.panel.receiving .panel-bar {
+    animation: panel-bar-pulse .9s ease-in-out infinite;
+}
+
+@keyframes panel-bar-pulse {
+    0%, 100% {
+        filter: brightness(1);
+    }
+    50% {
+        filter: brightness(1.5);
+    }
+}
+
+/* Contenedores para capturas de pantalla de los sitios analizados */
+.panel-captura img {
+    width: 100%;
+    min-height: 520px;
+    object-fit: contain;
+    border-radius: 4px;
+    padding: 8px;
+    background: #050505;
+}
+
+.shot-body {
+    display: flex;
+    flex-direction: column;
+}
+
+#shot-wrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    background: #05080d;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+}
+
+#shot-img {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 3px;
+    transition: .3s;
+}
+
+.mini-status {
+    flex: 0 0 auto;
+    margin-top: 8px;
+    font-size: .7rem;
+    color: var(--ctu-orange);
+    letter-spacing: 1px;
+}
+
+/* Filas estructuradas de metadatos (Clave / Valor) */
+.data-row {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed rgba(32, 90, 120, .4);
+    font-size: .78rem;
+    align-items: baseline;
+}
+
+.data-row .k {
+    color: var(--ctu-orange);
+    font-weight: bold;
+    min-width: 120px;
+    flex: 0 0 auto;
+    letter-spacing: .5px;
+}
+
+.data-row .v {
+    color: #dbeefb;
+    word-break: break-word;
+    flex: 1;
+}
+
+.data-row .v.ok {
+    color: var(--ctu-green);
+}
+
+.meta-thumb {
+    margin-top: 10px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    max-width: 100%;
+    max-height: 120px;
+    object-fit: cover;
+    display: block;
+}
+
+.meta-desc {
+    margin-top: 8px;
+    font-size: .76rem;
+    color: #aecbe0;
+    line-height: 1.5;
+}
+
+.favicon-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.favicon-line img {
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+}
